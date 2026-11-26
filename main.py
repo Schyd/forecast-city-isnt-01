@@ -12,7 +12,8 @@ import os
 
 
 def main():
-    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", ".")
+    here = os.path.dirname(os.path.abspath(__file__))
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", here)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(input_dir, "entry.txt"), "r", encoding="utf-8") as f:
